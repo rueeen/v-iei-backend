@@ -1,0 +1,37 @@
+{% extends "core/base.html" %} {% block content %}
+<h1>Listado libros</h1>
+
+{% if books %}
+<table class="table">
+  <thead>
+    <tr>
+      <th>ISBN</th>
+      <th>Title</th>
+      <th>Year</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!--Listo mis libros dinamicamente-->
+    {% for b in books %}
+    <tr>
+      <td>{{b.isbn}}</td>
+      <td>{{b.title}}</td>
+      <td>{{b.year}}</td>
+      <td>
+        <form method="post" action="{% url 'confirm' %}">
+          {% csrf_token %}
+          <input value="{{b.isbn}}" name='isbn' hidden />
+          <button href="#" class="btn btn-danger">
+            <i class="bi bi-trash3-fill"></i>
+          </button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% else %}
+<p>No hay libros en listado</p>
+{% endif %} {% endblock %}

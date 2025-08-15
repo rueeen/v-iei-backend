@@ -1,0 +1,16 @@
+{% extends "core/base.html" %} {% block content %}
+<h1>Formulario libros</h1>
+
+<form method="post" action="{% url 'create' %}">
+  {% csrf_token %}
+  <label>ISBN:</label>
+  <input class="form-control" type="text" name="isbn" />
+  <label>Title:</label>
+  <input class="form-control" type="text" name="title" />
+  <label>Year:</label>
+  <input class="form-control" type="text" name="year" />
+  <label>Portrait:</label>
+  <input class="form-control" type="text" name="portrait" />
+  <button class="btn btn-success mt-2">Save</button>
+</form>
+{% endblock %}
