@@ -26,4 +26,6 @@ urlpatterns = [
     path('create/', views.book_create, name='create'),
     path('confirm-delete/', views.confirm_delete, name='confirm'),
     path('delete/', views.delete_book, name='delete'),
+    path('edit-form/<str:isbn>/', views.edit_form, name='edit-form'),
+    path('edit/', views.edit_book, name='edit'),
 ]

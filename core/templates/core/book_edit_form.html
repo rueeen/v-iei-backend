@@ -1,0 +1,17 @@
+{% extends "core/base.html" %} {% block content %}
+<h1>Formulario Edicion libros</h1>
+
+{% if book %}
+<form method="post" action="{% url 'edit' %}">
+  {% csrf_token %}
+  <label>ISBN:</label>
+  <input class="form-control" type="text" name="isbn" value="{{book.isbn}}" hidden/>
+  <label>Title:</label>
+  <input class="form-control" type="text" name="title" value="{{book.title}}"/>
+  <label>Year:</label>
+  <input class="form-control" type="text" name="year" value="{{book.year}}"/>
+  <button class="btn btn-warning mt-2">Edit</button>
+</form>
+{% else %}
+<p>{{errors}}</p>
+{% endif %} {% endblock %}

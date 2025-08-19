@@ -34,3 +34,10 @@ class Library:
             return {'message': 'Libro eliminado'}
         return {'errors': 'Libro no encontrado'}
         
+    def update_book(self, isbn, title, year):
+        book = self.search_book(isbn)
+        if book is not None:
+            book.title = title
+            book.year = year
+            return {'message': f'Se actualizo libro con ISBN {book.isbn}'}
+        return {'errors': 'No se encontro libro a editar'}

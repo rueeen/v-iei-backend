@@ -19,13 +19,20 @@
       <td>{{b.title}}</td>
       <td>{{b.year}}</td>
       <td>
-        <form method="post" action="{% url 'confirm' %}">
-          {% csrf_token %}
-          <input value="{{b.isbn}}" name='isbn' hidden />
-          <button href="#" class="btn btn-danger">
-            <i class="bi bi-trash3-fill"></i>
-          </button>
-        </form>
+        <div class="d-flex">
+          <form method="post" action="{% url 'confirm' %}">
+            {% csrf_token %}
+            <input value="{{b.isbn}}" name="isbn" hidden />
+            <button href="#" class="btn btn-danger">
+              <i class="bi bi-trash3-fill"></i>
+            </button>
+          </form>
+
+          <a href="{% url 'edit-form' b.isbn %}" class="btn btn-warning ms-2"
+            ><i class="bi bi-pencil-square"></i
+          ></a>
+
+        </div>
       </td>
     </tr>
     {% endfor %}
